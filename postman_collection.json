@@ -1,0 +1,1551 @@
+{
+  "info": {
+    "name": "Classified Ads API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://YOUR-APP.onrender.com"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "subcategoryId",
+      "value": ""
+    },
+    {
+      "key": "adId",
+      "value": ""
+    },
+    {
+      "key": "ad2Id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/health"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"status\": \"OK\",\n  \"uptime\": 10.1166344\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Ali Seller\",\"email\":\"seller@example.com\",\"password\":\"Password12345\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"userId\", ((d) => d.id)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/signup",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Ali Seller\",\"email\":\"seller@example.com\",\"password\":\"Password12345\"}"
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"id\": \"6b2459b75a7b416fab89420a\",\n    \"name\": \"Ali Seller\",\n    \"email\": \"seller@example.com\",\n    \"city\": \"karachi\",\n    \"phone\": \"\",\n    \"role\": \"user\",\n    \"verified\": false,\n    \"active\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"seller@example.com\",\"password\":\"Password12345\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"token\", ((d) => d.token)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"seller@example.com\",\"password\":\"Password12345\"}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"token\": \"<jwt>\",\n    \"user\": {\n      \"id\": \"6b2459b75a7b416fab89420a\",\n      \"name\": \"Ali Seller\",\n      \"email\": \"seller@example.com\",\n      \"city\": \"karachi\",\n      \"phone\": \"\",\n      \"role\": \"user\",\n      \"verified\": true,\n      \"active\": true\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login with new password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"seller@example.com\",\"password\":\"NewPassword12345\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"token\", ((d) => d.token)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"seller@example.com\",\"password\":\"NewPassword12345\"}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"token\": \"<jwt>\",\n    \"user\": {\n      \"id\": \"6b2459b75a7b416fab89420a\",\n      \"name\": \"Ali Khan\",\n      \"email\": \"seller@example.com\",\n      \"city\": \"Karachi\",\n      \"phone\": \"03001234567\",\n      \"role\": \"user\",\n      \"verified\": true,\n      \"active\": true\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Admin User\",\"email\":\"admin@example.com\",\"password\":\"Password12345\"}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/signup",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Admin User\",\"email\":\"admin@example.com\",\"password\":\"Password12345\"}"
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"id\": \"6b2459ba5a7b416fab89420b\",\n    \"name\": \"Admin User\",\n    \"email\": \"admin@example.com\",\n    \"city\": \"karachi\",\n    \"phone\": \"\",\n    \"role\": \"user\",\n    \"verified\": false,\n    \"active\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@example.com\",\"password\":\"Password12345\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"adminToken\", ((d) => d.token)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"admin@example.com\",\"password\":\"Password12345\"}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"token\": \"<jwt>\",\n    \"user\": {\n      \"id\": \"6b2459ba5a7b416fab89420b\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"city\": \"karachi\",\n      \"phone\": \"\",\n      \"role\": \"admin\",\n      \"verified\": true,\n      \"active\": true\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "My profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"id\": \"6b2459b75a7b416fab89420a\",\n    \"name\": \"Ali Seller\",\n    \"email\": \"seller@example.com\",\n    \"city\": \"karachi\",\n    \"phone\": \"\",\n    \"role\": \"user\",\n    \"verified\": true,\n    \"active\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Ali Khan\",\"city\":\"Karachi\",\"phone\":\"03001234567\"}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Ali Khan\",\"city\":\"Karachi\",\"phone\":\"03001234567\"}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"id\": \"6b2459b75a7b416fab89420a\",\n    \"name\": \"Ali Khan\",\n    \"email\": \"seller@example.com\",\n    \"city\": \"Karachi\",\n    \"phone\": \"03001234567\",\n    \"role\": \"user\",\n    \"verified\": true,\n    \"active\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me/password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"oldPassword\":\"Password12345\",\"password\":\"NewPassword12345\"}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me/password",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"oldPassword\":\"Password12345\",\"password\":\"NewPassword12345\"}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"changed\": true,\n    \"note\": \"Previously issued tokens still expire normally\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List users (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users?page=1&limit=10"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users?page=1&limit=10"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"6b2459b75a7b416fab89420a\",\n      \"name\": \"Ali Khan\",\n      \"email\": \"seller@example.com\",\n      \"city\": \"Karachi\",\n      \"phone\": \"03001234567\",\n      \"role\": \"user\",\n      \"verified\": true,\n      \"active\": true\n    },\n    {\n      \"id\": \"6b2459ba5a7b416fab89420b\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"city\": \"karachi\",\n      \"phone\": \"\",\n      \"role\": \"admin\",\n      \"verified\": true,\n      \"active\": true\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Manage user (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/{{userId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\":\"moderator\",\"active\":true}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/{{userId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"role\":\"moderator\",\"active\":true}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"id\": \"6b2459b75a7b416fab89420a\",\n    \"name\": \"Ali Khan\",\n    \"email\": \"seller@example.com\",\n    \"city\": \"Karachi\",\n    \"phone\": \"03001234567\",\n    \"role\": \"moderator\",\n    \"verified\": true,\n    \"active\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Restore user role (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/{{userId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\":\"user\",\"active\":true}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/{{userId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"role\":\"user\",\"active\":true}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"id\": \"6b2459b75a7b416fab89420a\",\n    \"name\": \"Ali Khan\",\n    \"email\": \"seller@example.com\",\n    \"city\": \"Karachi\",\n    \"phone\": \"03001234567\",\n    \"role\": \"user\",\n    \"verified\": true,\n    \"active\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Deactivate my account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"deactivated\": true\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create category (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Electronics\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"categoryId\", ((d) => d._id)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Electronics\"}"
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"name\": \"Electronics\",\n    \"slug\": \"electronics\",\n    \"active\": true,\n    \"references\": 0,\n    \"children\": 0,\n    \"parent\": null,\n    \"_id\": \"6b2459bb5a7b416fab89420c\",\n    \"createdAt\": \"2026-12-17T21:52:59.064Z\",\n    \"updatedAt\": \"2026-12-17T21:52:59.064Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create subcategory (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Mobiles\",\"parent\":\"{{categoryId}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"subcategoryId\", ((d) => d._id)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Mobiles\",\"parent\":\"{{categoryId}}\"}"
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"name\": \"Mobiles\",\n    \"slug\": \"mobiles\",\n    \"active\": true,\n    \"references\": 0,\n    \"children\": 0,\n    \"parent\": \"6b2459bb5a7b416fab89420c\",\n    \"_id\": \"6b2459bb5a7b416fab89420d\",\n    \"createdAt\": \"2026-12-17T21:52:59.229Z\",\n    \"updatedAt\": \"2026-12-17T21:52:59.229Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/category"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/category"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"_id\": \"6b2459bb5a7b416fab89420c\",\n      \"name\": \"Electronics\",\n      \"slug\": \"electronics\",\n      \"active\": true,\n      \"references\": 0,\n      \"children\": 1,\n      \"parent\": null,\n      \"createdAt\": \"2026-12-17T21:52:59.064Z\",\n      \"updatedAt\": \"2026-12-17T21:52:59.174Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b2459bb5a7b416fab89420d\",\n      \"name\": \"Mobiles\",\n      \"slug\": \"mobiles\",\n      \"active\": true,\n      \"references\": 0,\n      \"children\": 0,\n      \"parent\": \"6b2459bb5a7b416fab89420c\",\n      \"createdAt\": \"2026-12-17T21:52:59.229Z\",\n      \"updatedAt\": \"2026-12-17T21:52:59.229Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "List subcategories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/category?parent={{categoryId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/category?parent={{categoryId}}"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"_id\": \"6b2459bb5a7b416fab89420d\",\n      \"name\": \"Mobiles\",\n      \"slug\": \"mobiles\",\n      \"active\": true,\n      \"references\": 0,\n      \"children\": 0,\n      \"parent\": \"6b2459bb5a7b416fab89420c\",\n      \"createdAt\": \"2026-12-17T21:52:59.229Z\",\n      \"updatedAt\": \"2026-12-17T21:52:59.229Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rename (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category/{{subcategoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Mobile Phones\"}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category/{{subcategoryId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Mobile Phones\"}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459bb5a7b416fab89420d\",\n    \"name\": \"Mobile Phones\",\n    \"slug\": \"mobiles\",\n    \"active\": true,\n    \"references\": 0,\n    \"children\": 0,\n    \"parent\": \"6b2459bb5a7b416fab89420c\",\n    \"createdAt\": \"2026-12-17T21:52:59.229Z\",\n    \"updatedAt\": \"2026-12-17T21:52:59.447Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Set status (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category/{{subcategoryId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"active\":true}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category/{{subcategoryId}}/status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"active\":true}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"message\": \"Category activated successfully\",\n    \"category\": {\n      \"_id\": \"6b2459bb5a7b416fab89420d\",\n      \"name\": \"Mobile Phones\",\n      \"slug\": \"mobiles\",\n      \"active\": true,\n      \"references\": 0,\n      \"children\": 0,\n      \"parent\": \"6b2459bb5a7b416fab89420c\",\n      \"createdAt\": \"2026-12-17T21:52:59.229Z\",\n      \"updatedAt\": \"2026-12-17T21:52:59.668Z\",\n      \"__v\": 1\n    },\n    \"updatedChildren\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete subcategory (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category/{{subcategoryId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category/{{subcategoryId}}"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"deleted\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete category (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category/{{categoryId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category/{{categoryId}}"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"deleted\": true\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ads",
+      "item": [
+        {
+          "name": "Create ad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Used iPhone 13\",\"description\":\"Good condition, 128GB, with box and charger.\",\"price\":95000,\"city\":\"Karachi\",\"category\":\"{{subcategoryId}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"adId\", ((d) => d._id)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"Used iPhone 13\",\"description\":\"Good condition, 128GB, with box and charger.\",\"price\":95000,\"city\":\"Karachi\",\"category\":\"{{subcategoryId}}\"}"
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Used iPhone 13\",\n    \"description\": \"Good condition, 128GB, with box and charger.\",\n    \"price\": 95000,\n    \"city\": \"Karachi\",\n    \"status\": \"draft\",\n    \"condition\": \"used\",\n    \"deleted\": false,\n    \"_id\": \"6b2459bb5a7b416fab89420e\",\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n    \"updatedAt\": \"2026-12-17T21:52:59.902Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Publish ad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads/{{adId}}/publish"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads/{{adId}}/publish"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459bb5a7b416fab89420e\",\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Used iPhone 13\",\n    \"description\": \"Good condition, 128GB, with box and charger.\",\n    \"price\": 95000,\n    \"city\": \"Karachi\",\n    \"status\": \"published\",\n    \"condition\": \"used\",\n    \"deleted\": false,\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n    \"updatedAt\": \"2026-12-17T21:53:00.446Z\",\n    \"__v\": 3\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get ad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/ads/{{adId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/ads/{{adId}}"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459bb5a7b416fab89420e\",\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Used iPhone 13\",\n    \"description\": \"Good condition, 128GB, with box and charger.\",\n    \"price\": 95000,\n    \"city\": \"Karachi\",\n    \"status\": \"published\",\n    \"condition\": \"used\",\n    \"deleted\": false,\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n    \"updatedAt\": \"2026-12-17T21:53:00.446Z\",\n    \"__v\": 3\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update ad",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads/{{adId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\":90000}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads/{{adId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"price\":90000}"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459bb5a7b416fab89420e\",\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Used iPhone 13\",\n    \"description\": \"Good condition, 128GB, with box and charger.\",\n    \"price\": 90000,\n    \"city\": \"Karachi\",\n    \"status\": \"published\",\n    \"condition\": \"used\",\n    \"deleted\": false,\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n    \"updatedAt\": \"2026-12-17T21:53:00.681Z\",\n    \"__v\": 4\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "My ads",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads/mine"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads/mine"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"_id\": \"6b2459bb5a7b416fab89420e\",\n      \"owner\": \"6b2459b75a7b416fab89420a\",\n      \"category\": \"6b2459bb5a7b416fab89420d\",\n      \"title\": \"Used iPhone 13\",\n      \"description\": \"Good condition, 128GB, with box and charger.\",\n      \"price\": 90000,\n      \"city\": \"Karachi\",\n      \"status\": \"published\",\n      \"condition\": \"used\",\n      \"deleted\": false,\n      \"images\": [],\n      \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n      \"updatedAt\": \"2026-12-17T21:53:00.681Z\",\n      \"__v\": 4\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mark ad as sold",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads/{{adId}}/sold"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads/{{adId}}/sold"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459bb5a7b416fab89420e\",\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Used iPhone 13\",\n    \"description\": \"Good condition, 128GB, with box and charger.\",\n    \"price\": 90000,\n    \"city\": \"Karachi\",\n    \"status\": \"sold\",\n    \"condition\": \"used\",\n    \"deleted\": false,\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n    \"updatedAt\": \"2026-12-17T21:53:01.706Z\",\n    \"__v\": 5\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete ad (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads/{{adId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads/{{adId}}"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459bb5a7b416fab89420e\",\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Used iPhone 13\",\n    \"description\": \"Good condition, 128GB, with box and charger.\",\n    \"price\": 90000,\n    \"city\": \"Karachi\",\n    \"status\": \"archived\",\n    \"condition\": \"used\",\n    \"deleted\": true,\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n    \"updatedAt\": \"2026-12-17T21:53:01.830Z\",\n    \"__v\": 6\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create second ad for POST delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Samsung Galaxy S23\",\"description\":\"PTA approved, mint condition with original box.\",\"price\":145000,\"city\":\"Lahore\",\"category\":\"{{subcategoryId}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"ad2Id\", ((d) => d._id)(pm.response.json().data));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"Samsung Galaxy S23\",\"description\":\"PTA approved, mint condition with original box.\",\"price\":145000,\"city\":\"Lahore\",\"category\":\"{{subcategoryId}}\"}"
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Samsung Galaxy S23\",\n    \"description\": \"PTA approved, mint condition with original box.\",\n    \"price\": 145000,\n    \"city\": \"Lahore\",\n    \"status\": \"draft\",\n    \"condition\": \"used\",\n    \"deleted\": false,\n    \"_id\": \"6b2459be5a7b416fab894211\",\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:53:02.072Z\",\n    \"updatedAt\": \"2026-12-17T21:53:02.072Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete ad (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads/{{ad2Id}}/delete"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads/{{ad2Id}}/delete"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459be5a7b416fab894211\",\n    \"owner\": \"6b2459b75a7b416fab89420a\",\n    \"category\": \"6b2459bb5a7b416fab89420d\",\n    \"title\": \"Samsung Galaxy S23\",\n    \"description\": \"PTA approved, mint condition with original box.\",\n    \"price\": 145000,\n    \"city\": \"Lahore\",\n    \"status\": \"archived\",\n    \"condition\": \"used\",\n    \"deleted\": true,\n    \"images\": [],\n    \"createdAt\": \"2026-12-17T21:53:02.072Z\",\n    \"updatedAt\": \"2026-12-17T21:53:02.192Z\",\n    \"__v\": 1\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "All ads, paginated",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/ads?page=1&limit=10"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/ads?page=1&limit=10"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"_id\": \"6b2459bb5a7b416fab89420e\",\n      \"owner\": \"6b2459b75a7b416fab89420a\",\n      \"category\": \"6b2459bb5a7b416fab89420d\",\n      \"title\": \"Used iPhone 13\",\n      \"description\": \"Good condition, 128GB, with box and charger.\",\n      \"price\": 90000,\n      \"city\": \"Karachi\",\n      \"status\": \"published\",\n      \"condition\": \"used\",\n      \"deleted\": false,\n      \"images\": [],\n      \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n      \"updatedAt\": \"2026-12-17T21:53:00.681Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search and filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/ads?q=iphone&category={{categoryId}}&city=karachi&minPrice=1000&maxPrice=100000&sort=price-asc"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/ads?q=iphone&category={{categoryId}}&city=karachi&minPrice=1000&maxPrice=100000&sort=price-asc"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"_id\": \"6b2459bb5a7b416fab89420e\",\n      \"owner\": \"6b2459b75a7b416fab89420a\",\n      \"category\": \"6b2459bb5a7b416fab89420d\",\n      \"title\": \"Used iPhone 13\",\n      \"description\": \"Good condition, 128GB, with box and charger.\",\n      \"price\": 90000,\n      \"city\": \"Karachi\",\n      \"status\": \"published\",\n      \"condition\": \"used\",\n      \"deleted\": false,\n      \"images\": [],\n      \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n      \"updatedAt\": \"2026-12-17T21:53:00.681Z\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "Add favorite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/favorites/{{adId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/favorites/{{adId}}"
+              },
+              "code": 201,
+              "status": "Created",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"_id\": \"6b2459b6b47567a153423002\",\n    \"listing\": \"6b2459bb5a7b416fab89420e\",\n    \"user\": \"6b2459b75a7b416fab89420a\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-12-17T21:53:01.142Z\",\n    \"updatedAt\": \"2026-12-17T21:53:01.142Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "View favorites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/favorites"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/favorites"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"_id\": \"6b2459b6b47567a153423002\",\n      \"listing\": {\n        \"_id\": \"6b2459bb5a7b416fab89420e\",\n        \"owner\": \"6b2459b75a7b416fab89420a\",\n        \"category\": \"6b2459bb5a7b416fab89420d\",\n        \"title\": \"Used iPhone 13\",\n        \"description\": \"Good condition, 128GB, with box and charger.\",\n        \"price\": 90000,\n        \"city\": \"Karachi\",\n        \"status\": \"published\",\n        \"condition\": \"used\",\n        \"deleted\": false,\n        \"images\": [],\n        \"createdAt\": \"2026-12-17T21:52:59.902Z\",\n        \"updatedAt\": \"2026-12-17T21:53:00.681Z\",\n        \"__v\": 4\n      },\n      \"user\": \"6b2459b75a7b416fab89420a\",\n      \"__v\": 0,\n      \"createdAt\": \"2026-12-17T21:53:01.142Z\",\n      \"updatedAt\": \"2026-12-17T21:53:01.142Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/favorites/{{adId}}"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/favorites/{{adId}}"
+              },
+              "code": 200,
+              "status": "OK",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"removed\": true\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Errors",
+      "item": [
+        {
+          "name": "Protected route without token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"error\": \"Bearer token required\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Validation error",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ads",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"x\"}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/ads",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"title\":\"x\"}"
+                }
+              },
+              "code": 422,
+              "status": "Unprocessable Entity",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"error\": \"Invalid input; check required fields and limits\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Normal user cannot manage categories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Cars\"}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/category",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Cars\"}"
+                }
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"error\": \"Role not allowed\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
